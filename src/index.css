@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --crema: #f4ead8;
+  --burdeos: #3d4220;
+  --oliva: #5b6331;
+  --tinta: #2b1d16;
+  --grano: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .17 0 0 0 0 .11 0 0 0 0 .08 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-crema text-tinta font-sans antialiased;
+    background-image: var(--grano);
+  }
+  ::selection {
+    @apply bg-burdeos text-crema;
+  }
+}
+
+@layer components {
+  /* Títulos con el "wonk" de Fraunces para darle carácter artesanal */
+  .titulo {
+    @apply font-display font-semibold leading-[0.95] tracking-tight;
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+  }
+
+  .boton {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3.5
+      font-bold text-[15px] transition active:scale-[0.97];
+  }
+  .boton-burdeos {
+    @apply boton bg-burdeos text-crema shadow-[0_3px_0_#2a2e16] hover:bg-burdeos-claro;
+  }
+  .boton-oliva {
+    @apply boton bg-oliva text-crema shadow-[0_3px_0_#3d4220] hover:bg-oliva-claro;
+  }
+  .boton-borde {
+    @apply boton border-2 border-tinta/80 text-tinta hover:bg-tinta hover:text-crema;
+  }
+
+  /* Línea de puntos tipo carta de mostrador */
+  .puntos {
+    @apply flex-1 border-b-2 border-dotted border-tinta/25 translate-y-[-5px] mx-2 min-w-[1.5rem];
+  }
+
+  /* Borde de etiqueta recortada (como las de los tarros) */
+  .etiqueta {
+    @apply relative bg-crema-claro rounded-[22px] border-2 border-tinta/80;
+    box-shadow: 5px 5px 0 var(--tinta);
+  }
+
+  .papel-burdeos {
+    @apply bg-burdeos text-crema;
+    background-image: var(--grano);
+  }
+  .papel-oliva {
+    @apply bg-oliva text-crema;
+    background-image: var(--grano);
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .prosa-legal h2 {
+    @apply titulo text-2xl mt-8 mb-2 text-burdeos;
+  }
+  .prosa-legal p,
+  .prosa-legal li {
+    @apply text-[15px] leading-relaxed text-tinta/85 mb-3;
+  }
+  .prosa-legal ul {
+    @apply list-disc pl-5;
+  }
+}
+
+/* ── Media queries y keyframes al final ─────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
