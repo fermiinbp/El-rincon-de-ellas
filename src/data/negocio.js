@@ -51,16 +51,15 @@ export const HORARIO = [
 
 // Texto de "Sobre nosotras". Cada string es un párrafo.
 export const SOBRE_NOSOTRAS = {
-  titulo: "Un rincón de barrio, hecho por nosotras",
+  titulo: "Un rincón de barrio, hecho con cariño",
   parrafos: [
-    "El Rincón de Ellas nace de unas cuantas mujeres de Bellavista con una idea muy sencilla: abrir el sitio al que nos gustaría ir a nosotras. Un mostrador con buen queso, una chacina cortada con cariño y un vino servido sin prisas.",
-    "Aquí se viene a desayunar antes del trabajo, a tapear al mediodía o a echar la tarde con una copa. Nos conocemos a casi todo el mundo por su nombre, y al que no, lo conoceremos pronto.",
-    "Somos abacería de las de siempre: producto de la tierra, trato cercano y la puerta abierta para el barrio.",
+    "Un rinconcito creado con mucho cariño, donde os esperamos para compartir desayunos, tapas, vinos, cervezas… y, sobre todo, buenos momentos juntos.",
+    "Un lugar para desayunar sin prisas, disfrutar de unas tapas, compartir y sentirnos un poquito como en casa.",
   ],
   firma: "Las de El Rincón",
   valores: [
-    { titulo: "Producto de aquí", texto: "Quesos y chacinas de Andalucía, elegidos uno a uno." },
-    { titulo: "De barrio", texto: "Bellavista es nuestra casa, y la tuya también." },
     { titulo: "Sin prisas", texto: "Un desayuno, una tapa o una copa, a tu ritmo." },
+    { titulo: "Para compartir", texto: "Tapas, vinos y buena compañía en la misma mesa." },
+    { titulo: "Como en casa", texto: "Un sitio de barrio donde sentirse a gusto." },
   ],
 };
